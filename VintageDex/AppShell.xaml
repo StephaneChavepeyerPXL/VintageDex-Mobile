@@ -3,13 +3,48 @@
     x:Class="VintageDex.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:VintageDex"
     xmlns:pages="clr-namespace:VintageDex.Pages"
-    Title="VintageDex">
+    Title="VintageDex"
+    FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="{StaticResource PageBackground}"
+    Shell.ForegroundColor="{StaticResource TextPrimary}"
+    Shell.TitleColor="{StaticResource TextPrimary}"
+    Shell.TabBarBackgroundColor="{StaticResource PageBackground}"
+    Shell.TabBarForegroundColor="{StaticResource Accent}"
+    Shell.TabBarTitleColor="{StaticResource Accent}"
+    Shell.TabBarUnselectedColor="{StaticResource TextSecondary}">
 
     <ShellContent
         Title="Welkom"
         ContentTemplate="{DataTemplate pages:WelcomePage}"
         Route="WelcomePage" />
+
+    <TabBar Route="Main">
+
+        <ShellContent
+        Title="Sets"
+        Icon="tab_sets.png"
+        ContentTemplate="{DataTemplate pages:SetsPage}"
+        Route="SetsPage" />
+
+        <ShellContent
+        Title="Verlanglijst"
+        Icon="tab_wishlist.png"
+        ContentTemplate="{DataTemplate pages:WishlistPage}"
+        Route="WishlistPage" />
+
+        <ShellContent
+        Title="Vrienden"
+        Icon="tab_friends.png"
+        ContentTemplate="{DataTemplate pages:FriendsPage}"
+        Route="FriendsPage" />
+
+        <ShellContent
+        Title="Instellingen"
+        Icon="tab_settings.png"
+        ContentTemplate="{DataTemplate pages:SettingsPage}"
+        Route="SettingsPage" />
+
+    </TabBar>
 
 </Shell>
