@@ -42,7 +42,7 @@
                    IsPassword="True"
                    Style="{StaticResource InputEntryStyle}" />
 
-            <Button Text="Registreren"
+            <Button Text="Registreren" Clicked="OnRegisterClicked"
                     Style="{StaticResource PrimaryButtonStyle}"
                     Margin="0,15,0,0" />
 

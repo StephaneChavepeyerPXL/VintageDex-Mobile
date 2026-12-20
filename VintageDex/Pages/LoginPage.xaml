@@ -31,7 +31,11 @@
             <Label Text="Wachtwoord vergeten?"
                    TextColor="{StaticResource Accent}"
                    FontSize="14"
-                   HorizontalOptions="End" />
+                   HorizontalOptions="End">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnForgotTapped" />
+                </Label.GestureRecognizers>
+            </Label>
 
             <Button Text="Inloggen"
                     Style="{StaticResource PrimaryButtonStyle}"
