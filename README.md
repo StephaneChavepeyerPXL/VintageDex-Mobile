@@ -1,10 +1,10 @@
 # C# Mobile - Individuele opdracht
 
-Student: [Jouw Naam]
+Student: Stephane Chavepeyer
 
-Email: [Jouw Email]
+Email: stephane.chavepeyer@student.pxl.be
 
-# [Naam project]
+# VintageDex
 ## Beschrijving
 [Maak hier een korte maar duidelijk beschrijving van je applicatie]
 
