@@ -1,4 +1,5 @@
 using VintageDex.Models;
+using VintageDex.Data;
 using System.Collections.ObjectModel;
 
 namespace VintageDex.Pages;
@@ -19,6 +20,7 @@ public partial class CardDetailPage : ContentPage
         {
             BindingContext = value;
             Title = value.Title;
+            ShowWish(value);
             copies = value.Copies;
             BindableLayout.SetItemsSource(Copies, copies);
             for (int i = copies.Count; i < value.Count; i++)
@@ -27,6 +29,21 @@ public partial class CardDetailPage : ContentPage
             }
             UpdateCount();
         }
+    }
+
+    private void ShowWish(Card card)
+    {
+        WishButton.Text = DemoCards.Wishlist.Any(c => c.Image == card.Image)
+            ? "♥  Van verlanglijst halen" : "♡  Op verlanglijst";
+    }
+
+    private void OnWishClicked(object sender, EventArgs e)
+    {
+        var card = (Card)BindingContext;
+        if (DemoCards.Wishlist.RemoveAll(c => c.Image == card.Image) == 0)
+            DemoCards.Wishlist.Add(card);
+
+        ShowWish(card);
     }
 
     private void UpdateCount()

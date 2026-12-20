@@ -39,7 +39,7 @@
                 </BindableLayout.ItemTemplate>
             </VerticalStackLayout>
             <Button Text="+ Exemplaar toevoegen" Style="{StaticResource PrimaryButtonStyle}" Clicked="OnAddClicked" />
-            <Button x:Name="WishButton" Text="♡  Op verlanglijst" Style="{StaticResource SecondaryButtonStyle}" />
+            <Button x:Name="WishButton" Clicked="OnWishClicked" Text="♡  Op verlanglijst" Style="{StaticResource SecondaryButtonStyle}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

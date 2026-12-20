@@ -6,6 +6,9 @@ public static class DemoCards
 {
     public static List<Card> All { get; } = GetCards();
 
+    public static List<Card> Wishlist { get; } = All
+        .Where(c => c.Name == "Dark Charizard" || c.Name == "Articuno" || c.Name == "Blastoise").ToList();
+
     public static List<Card> GetCards()
     {
         return new List<Card>

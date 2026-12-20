@@ -1,12 +1,38 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:VintageDex.Models"
              x:Class="VintageDex.Pages.WishlistPage"
-             Title="Verlanglijst">
+             Shell.NavBarIsVisible="False">
 
-    <VerticalStackLayout Padding="20">
-        <Label Text="Verlanglijst"
-               Style="{StaticResource TitleLabelStyle}" />
-    </VerticalStackLayout>
-
+    <Grid Padding="20" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12">
+        <Label Text="Verlanglijst" Style="{StaticResource TitleLabelStyle}" />
+        <SearchBar Grid.Row="1" x:Name="CardSearch" Placeholder="Zoek naam of kaartnummer"
+                   TextColor="White" PlaceholderColor="{StaticResource TextSecondary}" BackgroundColor="{StaticResource InputBackground}" />
+        <Picker Grid.Row="2" x:Name="Sort" Style="{StaticResource ChoiceStyle}">
+            <Picker.Items>
+                <x:String>Sorteren op set</x:String>
+                <x:String>Sorteren op naam</x:String>
+            </Picker.Items>
+        </Picker>
+        <CollectionView Grid.Row="3" x:Name="Wishes" SelectionMode="Single"
+                        SelectionChanged="OnCardSelected" EmptyView="Geen kaarten op je verlanglijst gevonden">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Card">
+                    <Border Style="{StaticResource PanelStyle}" Margin="0,0,0,10">
+                        <Grid ColumnDefinitions="76,*,44" ColumnSpacing="10">
+                            <Image Source="{Binding Image}" HeightRequest="106" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="5">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                <Label Text="{Binding SetName}" Style="{StaticResource SubtitleLabelStyle}" />
+                                <Label Text="{Binding Number, StringFormat='Kaart #{0}'}" FontSize="13" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="2" Text="♥" FontSize="23" Padding="0" BackgroundColor="Transparent"
+                                    TextColor="{StaticResource Danger}" Clicked="OnRemoveClicked" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
 </ContentPage>
