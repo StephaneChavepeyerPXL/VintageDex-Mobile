@@ -1,12 +1,37 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:VintageDex.Models"
              x:Class="VintageDex.Pages.SettingsPage"
-             Title="Instellingen">
+             Shell.NavBarIsVisible="False">
 
-    <VerticalStackLayout Padding="20">
-        <Label Text="Instellingen"
-               Style="{StaticResource TitleLabelStyle}" />
-    </VerticalStackLayout>
-
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="Instellingen" Style="{StaticResource TitleLabelStyle}" />
+            <Label Text="App-voorkeuren" FontAttributes="Bold" />
+            <Border Style="{StaticResource PanelStyle}">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+                    <Label Text="Donker thema" VerticalOptions="Center" />
+                    <Switch Grid.Column="1" IsToggled="True" OnColor="{StaticResource Accent}" />
+                    <Label Grid.Row="1" Text="Pushmeldingen" VerticalOptions="Center" />
+                    <Switch Grid.Row="1" Grid.Column="1" OnColor="{StaticResource Accent}" />
+                    <Label Grid.Row="2" Grid.ColumnSpan="2" Text="Alleen bij een nieuw vriendschapsverzoek."
+                           Style="{StaticResource SubtitleLabelStyle}" FontSize="13" />
+                </Grid>
+            </Border>
+            <Label Text="Accountgegevens" FontAttributes="Bold" />
+            <Border Style="{StaticResource PanelStyle}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Gebruikersnaam" />
+                    <Entry Text="Stephane" Style="{StaticResource InputEntryStyle}" />
+                    <Label Text="E-mailadres" />
+                    <Entry Text="stephane@example.com" Keyboard="Email" Style="{StaticResource InputEntryStyle}" />
+                    <Button Text="Opslaan" Style="{StaticResource PrimaryButtonStyle}" Clicked="OnSaveClicked" />
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="VintageDex · Versie 1.0" Style="{StaticResource SubtitleLabelStyle}" HorizontalOptions="Center" />
+            <Button Text="Uitloggen" Style="{StaticResource SecondaryButtonStyle}" BorderColor="{StaticResource Danger}"
+                    TextColor="{StaticResource Danger}" Clicked="OnLogoutClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
