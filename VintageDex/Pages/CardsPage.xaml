@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:VintageDex.Models"
+             x:Class="VintageDex.Pages.CardsPage"
+             Title="Kaarten">
+
+    <Grid Padding="16,8" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="10">
+        <SearchBar x:Name="CardSearch" Placeholder="Zoek naam of kaartnummer"
+                   TextColor="White" PlaceholderColor="{StaticResource TextSecondary}"
+                   BackgroundColor="{StaticResource InputBackground}" />
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+            <Label Text="Sorteren op" VerticalOptions="Center" />
+            <Picker x:Name="Sort" Grid.Column="1" WidthRequest="165" Style="{StaticResource ChoiceStyle}">
+                <Picker.Items>
+                    <x:String>Kaartnummer</x:String>
+                    <x:String>Naam</x:String>
+                </Picker.Items>
+            </Picker>
+        </Grid>
+        <Grid Grid.Row="2" ColumnDefinitions="*,*,*" ColumnSpacing="6">
+            <Button Text="Alle" Style="{StaticResource FilterStyle}" Clicked="OnFilterClicked"
+                    BackgroundColor="{StaticResource Accent}" TextColor="Black" x:Name="AllButton" />
+            <Button Grid.Column="1" Text="In bezit" Style="{StaticResource FilterStyle}" Clicked="OnFilterClicked" />
+            <Button Grid.Column="2" Text="Ontbrekend" Style="{StaticResource FilterStyle}" Clicked="OnFilterClicked" />
+        </Grid>
+        <CollectionView x:Name="CardList" Grid.Row="3" EmptyView="Geen kaarten gevonden">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="3" HorizontalItemSpacing="8" VerticalItemSpacing="14" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Card">
+                    <VerticalStackLayout Spacing="3">
+                        <Image Source="{Binding Image}" HeightRequest="145" Aspect="AspectFit">
+                            <Image.Triggers>
+                                <DataTrigger TargetType="Image" Binding="{Binding IsMissing}" Value="True">
+                                    <Setter Property="Opacity" Value="0.35" />
+                                </DataTrigger>
+                            </Image.Triggers>
+                        </Image>
+                        <Label Text="{Binding Title}" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding Quantity}" FontSize="12" TextColor="{StaticResource TextSecondary}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

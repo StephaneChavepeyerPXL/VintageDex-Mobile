@@ -30,6 +30,8 @@
 
         <!-- Card sets -->
         <CollectionView Grid.Row="2"
+                        SelectionMode="Single"
+                        SelectionChanged="OnSetSelected"
                         ItemsSource="{Binding CardSets}">
 
             <CollectionView.ItemTemplate>
