@@ -41,4 +41,13 @@
     <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
     <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
     <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+    <!-- VintageDex kleuren -->
+    <Color x:Key="PageBackground">#001D2C</Color>
+    <Color x:Key="CardBackground">#003449</Color>
+    <Color x:Key="InputBackground">#192F3B</Color>
+    <Color x:Key="Accent">#00E5F5</Color>
+    <Color x:Key="TextPrimary">#FFFFFF</Color>
+    <Color x:Key="TextSecondary">#B0BEC5</Color>
+    <Color x:Key="Success">#00E676</Color>
+    <Color x:Key="Danger">#FF5252</Color>
 </ResourceDictionary>

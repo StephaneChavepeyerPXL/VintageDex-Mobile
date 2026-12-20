@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VintageDex.Pages.WelcomePage"
+             Title="WelcomePage"
+             Shell.NavBarIsVisible="False">
+    <Grid Padding="30" RowDefinitions="*,Auto,*">
+
+        <VerticalStackLayout Grid.Row="1" Spacing="15">
+
+            <Label Style="{StaticResource TitleLabelStyle}"
+               HorizontalOptions="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Vintage" TextColor="White" />
+                        <Span Text="Dex" TextColor="{StaticResource Accent}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
+            <Label Text="De app voor vintage Pokémonkaarten."
+                 Style="{StaticResource SubtitleLabelStyle}"
+                 HorizontalTextAlignment="Center" />
+            
+            <Image Source="pokeball.png"
+                WidthRequest="160"
+                HeightRequest="160"
+                HorizontalOptions="Center"
+                Margin="0,15,0,15" />
+
+            <Button Text="Inloggen"
+                Style="{StaticResource PrimaryButtonStyle}" />
+
+            <Button Text="Registreren"
+                Style="{StaticResource SecondaryButtonStyle}" />
+
+            <Label Text="Base Set - Jungle - Fossil - Team Rocket"
+                Style="{StaticResource SubtitleLabelStyle}"
+                FontSize="13"
+                HorizontalTextAlignment="Center"
+                Margin="0,20,0,0" />
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>
