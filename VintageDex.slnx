@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="VintageDex/VintageDex.csproj" />
+  <Project Path="VintageDex/VintageDex.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>
