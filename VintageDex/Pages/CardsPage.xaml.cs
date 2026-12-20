@@ -1,5 +1,6 @@
 using VintageDex.Models;
 using VintageDex.ViewModels;
+using VintageDex.Data;
 
 namespace VintageDex.Pages;
 
