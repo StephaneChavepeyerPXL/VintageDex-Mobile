@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VintageDex.Pages.RegisterPage"
+             Title="VintageDex"
+             Shell.BackgroundColor="{StaticResource PageBackground}"
+             Shell.ForegroundColor="White"
+             Shell.TitleColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="12">
+
+            <Label Text="Account aanmaken"
+                   Style="{StaticResource TitleLabelStyle}"
+                   HorizontalOptions="Center"
+                   Margin="0,20,0,20" />
+
+            <Label Text="Gebruikersnaam" />
+
+            <Entry Placeholder="Vul je gebruikersnaam in"
+                   Style="{StaticResource InputEntryStyle}" />
+
+            <Label Text="E-mailadres" />
+
+            <Entry Placeholder="Vul je e-mailadres in"
+                   Keyboard="Email"
+                   Style="{StaticResource InputEntryStyle}" />
+
+            <Label Text="Wachtwoord" />
+
+            <Entry Placeholder="Vul je wachtwoord in"
+                   IsPassword="True"
+                   Style="{StaticResource InputEntryStyle}" />
+
+            <Label Text="Minstens 8 tekens, 1 hoofdletter, 1 cijfer en 1 speciaal teken."
+                   Style="{StaticResource SubtitleLabelStyle}"
+                   FontSize="13" />
+
+            <Label Text="Herhaal wachtwoord" />
+
+            <Entry Placeholder="Herhaal je wachtwoord"
+                   IsPassword="True"
+                   Style="{StaticResource InputEntryStyle}" />
+
+            <Button Text="Registreren"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Margin="0,15,0,0" />
+
+            <HorizontalStackLayout HorizontalOptions="Center"
+                                   Spacing="5"
+                                   Margin="0,5,0,0">
+
+                <Label Text="Al een account?"
+                       FontSize="14" />
+
+                <Label Text="Inloggen"
+                        TextColor="{StaticResource Accent}"
+                        FontAttributes="Bold"
+                        FontSize="14">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnLoginTapped" />
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

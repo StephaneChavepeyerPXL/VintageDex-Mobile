@@ -29,10 +29,12 @@
                 Margin="0,15,0,15" />
 
             <Button Text="Inloggen"
-                Style="{StaticResource PrimaryButtonStyle}" />
+                Style="{StaticResource PrimaryButtonStyle}"
+                Clicked="OnLoginClicked" />
 
             <Button Text="Registreren"
-                Style="{StaticResource SecondaryButtonStyle}" />
+                Style="{StaticResource SecondaryButtonStyle}"
+                Clicked="OnRegisterClicked" />
 
             <Label Text="Base Set - Jungle - Fossil - Team Rocket"
                 Style="{StaticResource SubtitleLabelStyle}"

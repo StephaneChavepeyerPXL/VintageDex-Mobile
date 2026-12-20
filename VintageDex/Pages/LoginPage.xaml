@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VintageDex.Pages.LoginPage"
+             Title="VintageDex"
+             Shell.BackgroundColor="{StaticResource PageBackground}"
+             Shell.ForegroundColor="White"
+             Shell.TitleColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="12">
+
+            <Label Text="Inloggen"
+                   Style="{StaticResource TitleLabelStyle}"
+                   HorizontalOptions="Center"
+                   Margin="0,30,0,30" />
+
+            <Label Text="E-mailadres" />
+
+            <Entry Placeholder="Vul je e-mailadres in"
+                   Keyboard="Email"
+                   Style="{StaticResource InputEntryStyle}" />
+
+            <Label Text="Wachtwoord"
+                   Margin="0,10,0,0" />
+
+            <Entry Placeholder="Vul je wachtwoord in"
+                   IsPassword="True"
+                   Style="{StaticResource InputEntryStyle}" />
+
+            <Label Text="Wachtwoord vergeten?"
+                   TextColor="{StaticResource Accent}"
+                   FontSize="14"
+                   HorizontalOptions="End" />
+
+            <Button Text="Inloggen"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Margin="0,20,0,0" />
+
+            <HorizontalStackLayout HorizontalOptions="Center"
+                                   Spacing="5"
+                                   Margin="0,10,0,0">
+
+                <Label Text="Nog geen account?"
+                       FontSize="14" />
+
+                <Label Text="Registreren"
+                        TextColor="{StaticResource Accent}"
+                        FontAttributes="Bold"
+                        FontSize="14">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRegisterTapped" />
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
