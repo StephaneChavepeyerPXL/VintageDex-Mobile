@@ -17,17 +17,18 @@
             </Picker>
             <Button Grid.Column="1" Text="+ Vriend" Style="{StaticResource SecondaryButtonStyle}" Clicked="OnAddClicked" />
         </Grid>
-        <Label Grid.Row="2" Text="Collectie vergelijken" FontSize="21" FontAttributes="Bold" />
+        <Label Grid.Row="2" Text="Kies een set om kaarten te bekijken" FontSize="16" FontAttributes="Bold" />
         <Grid Grid.Row="3" ColumnDefinitions="*,*">
             <Label Text="Jij" TextColor="{StaticResource Accent}" FontAttributes="Bold" />
             <Label Grid.Column="1" x:Name="FriendName" FontAttributes="Bold" />
         </Grid>
-        <CollectionView Grid.Row="4" x:Name="ComparisonList">
+        <CollectionView Grid.Row="4" x:Name="ComparisonList" SelectionMode="Single" SelectionChanged="OnSetSelected">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Comparison">
                     <Border Style="{StaticResource PanelStyle}" Margin="0,0,0,10">
                         <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="14">
                             <Label Text="{Binding Set.Name}" FontAttributes="Bold" Grid.ColumnSpan="2" />
+                        <Label Grid.Column="1" Text="Bekijk  ›" HorizontalOptions="End" TextColor="{StaticResource Accent}" />
                             <Label Grid.Row="1" Text="{Binding Set.CardCount}" FontSize="14" />
                             <Label Grid.Row="1" Grid.Column="1" Text="{Binding FriendTotal}" FontSize="14" />
                             <ProgressBar Grid.Row="2" Progress="{Binding Set.Progress}" ProgressColor="{StaticResource Accent}" />

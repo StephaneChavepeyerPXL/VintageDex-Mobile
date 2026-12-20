@@ -28,6 +28,19 @@ public partial class FriendsPage : ContentPage
         ComparisonList.ItemsSource = comparisons;
     }
 
+    private async void OnSetSelected(object sender, SelectionChangedEventArgs e)
+    {
+        if (e.CurrentSelection.FirstOrDefault() is Comparison row)
+        {
+            ComparisonList.SelectedItem = null;
+            await Shell.Current.GoToAsync(nameof(CardsPage), new Dictionary<string, object>
+            {
+                { "Set", row.Set },
+                { "Friend", FriendName.Text }
+            });
+        }
+    }
+
     private async void OnAddClicked(object sender, EventArgs e)
     {
         string name = await DisplayPromptAsync("Vriend toevoegen", "Gebruikersnaam", "Toevoegen", "Annuleren");

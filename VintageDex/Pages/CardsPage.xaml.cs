@@ -3,6 +3,7 @@ using VintageDex.ViewModels;
 
 namespace VintageDex.Pages;
 
+[QueryProperty(nameof(Friend), "Friend")]
 [QueryProperty(nameof(Set), "Set")]
 public partial class CardsPage : ContentPage
 {
@@ -18,6 +19,8 @@ public partial class CardsPage : ContentPage
 
     private readonly CardsViewModel viewModel = new();
     private Button selectedFilter;
+
+    public string Friend { get; set; } = "";
 
     public CardSet Set
     {
@@ -43,6 +46,16 @@ public partial class CardsPage : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
+        if (Friend != "")
+        {
+            string setName = viewModel.Cards.First().SetName;
+            Title = $"Collectie van {Friend} · {setName}";
+            CardList.SelectionMode = SelectionMode.None;
+            int offset = Friend == "Ash" ? 0 : Friend == "Misty" ? 1 : 2;
+            viewModel.Cards = DemoCards.GetCards().Where(c => c.SetName == setName).ToList();
+            foreach (var card in viewModel.Cards)
+                card.Count = (card.Number + offset) % 3 == 0 ? 0 : 1;
+        }
         ShowCards();
     }
 
