@@ -29,6 +29,23 @@ public partial class CardsPage : ContentPage
         }
     }
 
+
+    private async void OnCardSelected(object sender, SelectionChangedEventArgs e)
+    {
+        if (e.CurrentSelection.FirstOrDefault() is Card card)
+        {
+            ((CollectionView)sender).SelectedItem = null;
+            await Shell.Current.GoToAsync(nameof(CardDetailPage),
+                new Dictionary<string, object> { { "Card", card } });
+        }
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        ShowCards();
+    }
+
     private void ShowCards()
     {
         CardList.ItemsSource = viewModel.Filter(CardSearch.Text ?? "", selectedFilter.Text, Sort.SelectedIndex);

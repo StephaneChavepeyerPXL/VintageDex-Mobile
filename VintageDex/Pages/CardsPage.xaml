@@ -24,7 +24,7 @@
             <Button Grid.Column="1" Text="In bezit" Style="{StaticResource FilterStyle}" Clicked="OnFilterClicked" />
             <Button Grid.Column="2" Text="Ontbrekend" Style="{StaticResource FilterStyle}" Clicked="OnFilterClicked" />
         </Grid>
-        <CollectionView x:Name="CardList" Grid.Row="3" EmptyView="Geen kaarten gevonden">
+        <CollectionView x:Name="CardList" SelectionMode="Single" SelectionChanged="OnCardSelected" Grid.Row="3" EmptyView="Geen kaarten gevonden">
             <CollectionView.ItemsLayout>
                 <GridItemsLayout Orientation="Vertical" Span="3" HorizontalItemSpacing="8" VerticalItemSpacing="14" />
             </CollectionView.ItemsLayout>

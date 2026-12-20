@@ -7,6 +7,7 @@ namespace VintageDex
         public AppShell()
         {
             InitializeComponent();
+            Routing.RegisterRoute(nameof(CardDetailPage), typeof(CardDetailPage));
             Routing.RegisterRoute(nameof(CardsPage), typeof(CardsPage));
 
             // Navigatie routes

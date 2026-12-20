@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:VintageDex.Models"
+             x:Class="VintageDex.Pages.CardDetailPage"
+             x:DataType="models:Card">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,8" Spacing="12">
+            <Label Text="{Binding SetName}" Style="{StaticResource SubtitleLabelStyle}" />
+            <Image Source="{Binding Image}" HeightRequest="255" />
+            <Label x:Name="CopyTitle" FontSize="20" FontAttributes="Bold" />
+            <VerticalStackLayout x:Name="Copies" Spacing="10">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:CardCopy">
+                        <Border Style="{StaticResource PanelStyle}">
+                            <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="5">
+                                <Label Text="Conditie" FontSize="13" />
+                                <Label Grid.Column="1" Text="1st Edition" FontSize="13" HorizontalOptions="Center" />
+                                <Label Grid.Column="2" Text="Graded" FontSize="13" HorizontalOptions="Center" />
+                                <Picker Grid.Row="1" Style="{StaticResource ChoiceStyle}" SelectedItem="{Binding Condition, Mode=TwoWay}">
+                                    <Picker.Items>
+                                        <x:String>MT</x:String>
+                                        <x:String>NM</x:String>
+                                        <x:String>EX</x:String>
+                                        <x:String>GD</x:String>
+                                        <x:String>LP</x:String>
+                                        <x:String>PL</x:String>
+                                        <x:String>PO</x:String>
+                                    </Picker.Items>
+                                </Picker>
+                                <Switch Grid.Row="1" Grid.Column="1" IsToggled="{Binding FirstEdition}" HorizontalOptions="Center" />
+                                <Switch Grid.Row="1" Grid.Column="2" IsToggled="{Binding Graded}" HorizontalOptions="Center" />
+                                <Button Grid.Row="2" Grid.ColumnSpan="3" Text="Exemplaar verwijderen" FontSize="13"
+                                        TextColor="{StaticResource Danger}" BackgroundColor="Transparent" Clicked="OnDeleteClicked" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Button Text="+ Exemplaar toevoegen" Style="{StaticResource PrimaryButtonStyle}" Clicked="OnAddClicked" />
+            <Button x:Name="WishButton" Text="♡  Op verlanglijst" Style="{StaticResource SecondaryButtonStyle}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
